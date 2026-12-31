@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wholesaler Dashboard | WRMS</title>
+<link rel="stylesheet" type="text/css" href="../Products/design.css">
+<link rel="stylesheet" type="text/css" href="../wholesaler/dashboard.css">
+<style></style>
+<link rel="stylesheet" href="../mobile.css">
+</head>
+
+<body>
+<header>
+  <div class="logo">
+    <div class="icon">🛒</div>
+    <div class="brand-text">
+      <h1>WRMS</h1>
+      <span>Wholesale &amp; Retailer<br>Management System</span>
+    </div>
+  </div>
+  <nav>
+    <ul>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="dashboard.html">My Dashboard</a></li>
+      <li><a href="../Products/products.html">Products</a></li>
+    </ul>
+  </nav>
+  <div class="nav-actions">
+    <div data-session-slot></div>
+  </div>
+</header>
+
+<div class="wd-wrap">
+
+  <div class="wd-banner">
+    <div>
+      <h2 id="welcomeMsg">Welcome back!</h2>
+      <p>Manage your product catalog and review incoming retailer orders.</p>
+    </div>
+  </div>
+
+  <div class="admin-stats" style="margin-bottom:22px;">
+    <div class="admin-stat-card">
+      <div class="label">Products Listed</div>
+      <div class="value" id="statProducts">0</div>
+    </div>
+    <div class="admin-stat-card">
+      <div class="label">Pending Orders</div>
+      <div class="value" id="statPending">0</div>
+    </div>
+    <div class="admin-stat-card">
+      <div class="label">Low Stock Items</div>
+      <div class="value" id="statLowStock">0</div>
+    </div>
+    <div class="admin-stat-card">
+      <div class="label">Revenue (Approved)</div>
+      <div class="value" id="statRevenue">Rs. 0</div>
+    </div>
+  </div>
+
+  <div class="admin-panel">
+    <div class="admin-panel-header">
+      <h3>Incoming Retailer Orders</h3>
+    </div>
+    <table class="admin-table">
+      <thead>
+        <tr><th>Order ID</th><th>Retailer</th><th>Items</th><th>Total</th><th>Status</th><th>Action</th></tr>
+      </thead>
+      <tbody id="ordersBody"></tbody>
+    </table>
+  </div>
+
+  <div class="admin-panel" style="margin-top:22px;">
+    <div class="admin-panel-header">
+      <h3>Retailer Account Approvals <span id="pendingCount" style="font-size:13px;font-weight:normal;color:#5b6478;"></span></h3>
+    </div>
+    <table class="admin-table">
+      <thead>
+        <tr><th>Name</th><th>Role</th><th>Location</th><th>Status</th><th>Action</th></tr>
+      </thead>
+      <tbody id="usersBody"></tbody>
+    </table>
+  </div>
+
+  <div class="admin-panel" style="margin-top:22px;">
+    <div class="admin-panel-header">
+      <h3>Add a Product</h3>
+    </div>
+    <form id="addProductForm" style="display:flex;gap:10px;flex-wrap:wrap;padding:6px 4px 10px;">
+      <input id="pName" placeholder="Product name" required style="flex:2;min-width:180px;padding:8px;border:1px solid #ccd;border-radius:6px;">
+      <select id="pCat" required style="padding:8px;border:1px solid #ccd;border-radius:6px;"></select>
+      <input id="pNewCat" maxlength="50" placeholder="New category name" style="display:none;min-width:180px;padding:8px;border:1px solid #ccd;border-radius:6px;">
+      <input id="pPrice" type="number" min="0" step="0.01" placeholder="Price" required style="width:110px;padding:8px;border:1px solid #ccd;border-radius:6px;">
+      <input id="pDiscount" type="number" min="0" max="100" step="0.01" placeholder="Discount %" title="Discount in percent (optional)" style="width:110px;padding:8px;border:1px solid #ccd;border-radius:6px;">
+      <input id="pStock" type="number" min="0" placeholder="Stock" required style="width:90px;padding:8px;border:1px solid #ccd;border-radius:6px;">
+      <input id="pImage" type="file" accept="image/png,image/jpeg,image/webp,image/gif" required title="Product image (max 2 MB)" style="flex:1;min-width:200px;padding:6px;border:1px solid #ccd;border-radius:6px;">
+      <div id="pImagePreviewBox" style="display:none;flex-basis:100%;">
+        <img id="pImagePreview" alt="Preview" style="max-width:260px;max-height:260px;border:1px solid #ccd;border-radius:8px;background:#fff;object-fit:contain;cursor:zoom-in;">
+        <div style="font-size:12px;color:#667;margin-top:4px;">Preview – shown in full, not cropped. Click to enlarge.</div>
+      </div>
+      <button class="wd-btn" type="submit">Add Product</button>
+    </form>
+  </div>
+
+  <div class="admin-panel" style="margin-top:22px;">
+    <div class="admin-panel-header">
+      <h3>My Products</h3>
+    </div>
+    <table class="admin-table">
+      <thead>
+        <tr><th>Product</th><th>Category</th><th>Price (Rs.)</th><th>Discount %</th><th>Final price / Deducted</th><th>Stock</th><th>Status</th><th>Action</th></tr>
+      </thead>
+      <tbody id="productsBody"></tbody>
+    </table>
+  </div>
+
+</div>
+
+<script src="../script.js"></script>
+<script>
+  const user = WRMS.requireRole(["wholesaler"]);
+
+  function badge(status) {
+    const label = status.charAt(0).toUpperCase() + status.slice(1);
+    return `<span class="status-badge ${status}">${label}</span>`;
+  }
+
+  function cap(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+
+  let myProducts = [];
+
+  // category dropdown, filled from the database
+  async function loadCategories() {
+    const res = await WRMS.api("categories.php");
+    if (!res.ok) return;
+    document.getElementById("pCat").innerHTML =
+      res.categories.map(c => `<option value="${c.slug}">${c.label}</option>`).join("")
+      + `<option value="__new">+ Add new category</option>`;
+    showNewCategoryBox();
+  }
+
+  function showNewCategoryBox() {
+    const isNew = document.getElementById("pCat").value === "__new";
+    const box = document.getElementById("pNewCat");
+    box.style.display = isNew ? "" : "none";
+    box.required = isNew;
+  }
+  document.getElementById("pCat").addEventListener("change", showNewCategoryBox);
+
+  function renderOrders() {
+    const orders = WRMS.getOrders();
+    const body = document.getElementById("ordersBody");
+
+    document.getElementById("statPending").textContent = orders.filter(o => o.status === "pending").length;
+    const revenue = orders.filter(o => o.status === "approved").reduce((s, o) => s + o.total, 0);
+    document.getElementById("statRevenue").textContent = "Rs. " + revenue.toLocaleString();
+
+    if (orders.length === 0) {
+      body.innerHTML = `<tr><td colspan="6" class="wd-empty">No orders yet. They'll appear here as soon as retailers check out.</td></tr>`;
+      return;
+    }
+
+    body.innerHTML = orders.map(o => `
+      <tr>
+        <td>${o.id}</td>
+        <td>${o.retailer}</td>
+        <td>${o.items.map(i => i.name + " x" + i.qty + (i.discount > 0 ? ` <span class="wrms-discount-badge">${i.discount}% off</span>` : "")).join("<br>")}</td>
+        <td>${o.discountTotal > 0 ? `<span class="wrms-price-old" style="margin:0;display:block;">${WRMS.money(o.subtotal)}</span><span class="wrms-price-save" style="margin:0 0 2px;">- ${WRMS.money(o.discountTotal)} discount</span>` : ""}<strong>${WRMS.money(o.total)}</strong></td>
+        <td>${badge(o.status)}</td>
+        <td class="row-actions">
+          ${o.status !== "approved" ? `<button class="approve-btn" data-id="${o.dbId}">Approve</button>` : ""}
+          ${o.status !== "rejected" ? `<button class="reject-btn" data-id="${o.dbId}">Reject</button>` : ""}
+          ${o.status === "approved" ? `<a href="${WRMS.invoiceUrl(o.id)}" target="_blank" rel="noopener" style="margin-left:6px;font-size:12px;">Invoice</a>` : ""}
+        </td>
+      </tr>
+    `).join("");
+
+    body.querySelectorAll(".approve-btn").forEach(btn => {
+      btn.onclick = () => changeStatus(btn.dataset.id, "approved");
+    });
+    body.querySelectorAll(".reject-btn").forEach(btn => {
+      btn.onclick = () => changeStatus(btn.dataset.id, "rejected");
+    });
+  }
+
+  async function changeStatus(id, status) {
+    const res = await WRMS.updateOrderStatus(Number(id), status);
+    if (!res.ok) {
+      WRMS.toast(res.message, "error", 3000);
+      return;
+    }
+    WRMS.toast(status === "approved" ? "Order approved ✅" : "Order rejected", status === "approved" ? "success" : "info", 1800);
+    renderOrders();
+    loadMyProducts();
+  }
+
+  // ---------- account approvals (wholesalers and retailers) ----------
+  async function loadUsers() {
+    const r = await WRMS.api("users.php?role=retailer");
+    const users = [];
+    (r.users || []).forEach(u => users.push({ ...u, role: "retailer" }));
+
+    const pending = users.filter(u => u.status === "pending").length;
+    document.getElementById("pendingCount").textContent = pending ? `(${pending} waiting)` : "";
+
+    if (users.length === 0) {
+      document.getElementById("usersBody").innerHTML = `<tr><td colspan="5" class="wd-empty">No retailer accounts yet.</td></tr>`;
+      return;
+    }
+    document.getElementById("usersBody").innerHTML = users.map(u => `
+      <tr>
+        <td>${u.name}<br><span style="font-size:12px;color:#5b6478;">${u.email}</span></td>
+        <td>${cap(u.role)}</td>
+        <td>${u.location || "-"}</td>
+        <td>${badge(u.status)}</td>
+        <td class="row-actions">
+          ${Number(u.id) === user.id ? "(you)" : `
+            ${u.status !== "approved" ? `<button class="approve-btn user-btn" data-id="${u.id}" data-status="approved">Approve</button>` : ""}
+            ${u.status !== "rejected" ? `<button class="reject-btn user-btn" data-id="${u.id}" data-status="rejected">Reject</button>` : ""}`}
+        </td>
+      </tr>
+    `).join("");
+
+    document.querySelectorAll(".user-btn").forEach(btn => {
+      btn.onclick = async () => {
+        const res = await WRMS.api("users.php", { method: "PATCH", body: { id: Number(btn.dataset.id), status: btn.dataset.status } });
+        WRMS.toast(res.ok ? "Account " + btn.dataset.status : res.message, res.ok ? "success" : "error", 1800);
+        loadUsers();
+      };
+    });
+  }
+
+  async function loadMyProducts() {
+    const data = await WRMS.api("products.php?mine=1");
+    myProducts = data.ok ? data.products : [];
+    renderProducts();
+  }
+
+  function renderProducts() {
+    document.getElementById("statProducts").textContent = myProducts.length;
+    document.getElementById("statLowStock").textContent = myProducts.filter(p => p.stock > 0 && p.stock <= 10).length;
+
+    document.getElementById("productsBody").innerHTML = myProducts.map(p => `
+      <tr>
+        <td>${WRMS.thumb(p, 32)} ${p.name}</td>
+        <td>${p.catName}</td>
+        <td><input type="number" min="0" step="0.01" value="${p.price}" class="price-input" data-id="${p.id}" style="width:100px;padding:5px;border:1px solid #ccd;border-radius:6px;"></td>
+        <td><input type="number" min="0" max="100" step="0.01" value="${p.discount || 0}" class="discount-input" data-id="${p.id}" style="width:80px;padding:5px;border:1px solid #ccd;border-radius:6px;"></td>
+        <td class="price-calc" data-id="${p.id}"></td>
+        <td><input type="number" min="0" step="1" value="${p.stock}" class="stock-input" data-id="${p.id}" data-orig="${p.stock}" style="width:80px;padding:5px;border:1px solid #ccd;border-radius:6px;"></td>
+        <td>${p.stock === 0 ? `<span class="status-badge rejected">Out of stock</span>` : p.stock <= 10 ? `<span class="status-badge pending">Low stock</span>` : `<span class="status-badge approved">In stock</span>`}</td>
+        <td class="row-actions"><button class="approve-btn save-price-btn" data-id="${p.id}">Save Price &amp; Discount</button> <button class="approve-btn save-stock-btn" data-id="${p.id}">Save Stock</button> <button class="reject-btn del-btn" data-id="${p.id}">Delete</button></td>
+      </tr>
+    `).join("");
+
+    // live preview: final price and the amount deducted, updated while typing
+    function updatePreview(id) {
+      const price = Number(document.querySelector(`.price-input[data-id="${id}"]`).value);
+      let disc = Number(document.querySelector(`.discount-input[data-id="${id}"]`).value);
+      const cell = document.querySelector(`.price-calc[data-id="${id}"]`);
+      if (isNaN(price) || isNaN(disc) || disc < 0 || disc > 100) {
+        cell.innerHTML = `<span style="color:#b91c1c;font-size:12px;">Discount must be 0 - 100</span>`;
+        return;
+      }
+      const final = Math.round(price * (1 - disc / 100) * 100) / 100;
+      const saved = Math.round((price - final) * 100) / 100;
+      cell.innerHTML = disc > 0
+        ? `<strong>${WRMS.money(final)}</strong> <span class="wrms-price-old">${WRMS.money(price)}</span>
+           <div class="wd-price-preview">- ${WRMS.money(saved)} deducted</div>`
+        : `<strong>${WRMS.money(price)}</strong><div style="font-size:12px;color:#5b6478;">No discount</div>`;
+    }
+    document.querySelectorAll(".price-input, .discount-input").forEach(inp => {
+      inp.addEventListener("input", () => updatePreview(inp.dataset.id));
+      updatePreview(inp.dataset.id);
+    });
+
+    document.querySelectorAll(".save-price-btn").forEach(btn => {
+      btn.onclick = async () => {
+        const priceVal = document.querySelector(`.price-input[data-id="${btn.dataset.id}"]`).value.trim();
+        const discVal = document.querySelector(`.discount-input[data-id="${btn.dataset.id}"]`).value.trim() || "0";
+        if (priceVal === "" || isNaN(Number(priceVal)) || Number(priceVal) < 0) {
+          WRMS.toast("Price must be a number, 0 or more.", "error", 2500);
+          return;
+        }
+        if (isNaN(Number(discVal)) || Number(discVal) < 0 || Number(discVal) > 100) {
+          WRMS.toast("Discount must be between 0 and 100 percent.", "error", 2500);
+          return;
+        }
+        const res = await WRMS.api("products.php", { method: "PUT", body: { id: Number(btn.dataset.id), price: Number(priceVal), discount: Number(discVal) } });
+        WRMS.toast(res.ok
+          ? (res.discount > 0 ? `Saved ✅ Final price ${WRMS.money(res.finalPrice)} (${WRMS.money(res.saved)} deducted)` : "Price saved ✅ (no discount)")
+          : res.message, res.ok ? "success" : "error", 3200);
+        if (res.ok) await WRMS.loadProducts();
+        loadMyProducts();
+      };
+    });
+
+    document.querySelectorAll(".save-stock-btn").forEach(btn => {
+      btn.onclick = async () => {
+        const input = document.querySelector(`.stock-input[data-id="${btn.dataset.id}"]`);
+        const val = input.value.trim();
+        if (!/^\d+$/.test(val)) {
+          WRMS.toast("Stock must be a whole number, 0 or more.", "error", 2500);
+          return;
+        }
+        const res = await WRMS.api("products.php", { method: "PUT", body: { id: Number(btn.dataset.id), stock: Number(val) } });
+        WRMS.toast(res.ok ? "Stock updated ✅" : res.message, res.ok ? "success" : "error", 2200);
+        if (res.ok) await WRMS.loadProducts();
+        loadMyProducts();
+      };
+    });
+
+    document.querySelectorAll(".del-btn").forEach(btn => {
+      btn.onclick = async () => {
+        if (!confirm("Delete this product?\nPast orders and invoices that include it will keep their details.")) return;
+        const res = await WRMS.api("products.php", { method: "DELETE", body: { id: Number(btn.dataset.id) } });
+        WRMS.toast(res.ok ? "Product deleted" : res.message, res.ok ? "info" : "error", 2500);
+        loadMyProducts();
+      };
+    });
+  }
+
+  // live preview of the chosen photo (full image, original proportions, click to enlarge)
+  document.getElementById("pImage").addEventListener("change", function () {
+    const box = document.getElementById("pImagePreviewBox");
+    const pv = document.getElementById("pImagePreview");
+    if (pv.dataset.full) URL.revokeObjectURL(pv.dataset.full);
+    const f = this.files[0];
+    if (!f) { box.style.display = "none"; pv.removeAttribute("src"); pv.dataset.full = ""; return; }
+    const url = URL.createObjectURL(f);
+    pv.src = url;
+    pv.dataset.full = url;
+    pv.dataset.name = f.name;
+    pv.classList.add("wrms-zoomable");
+    box.style.display = "block";
+  });
+
+  document.getElementById("addProductForm").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    // a form (not json) because a file is being sent
+    const form = new FormData();
+    form.append("name", document.getElementById("pName").value);
+    form.append("cat", document.getElementById("pCat").value);
+    form.append("new_category", document.getElementById("pNewCat").value);
+    form.append("price", document.getElementById("pPrice").value);
+    form.append("discount", document.getElementById("pDiscount").value || "0");
+    form.append("stock", document.getElementById("pStock").value);
+    form.append("image", document.getElementById("pImage").files[0]);
+
+    const res = await WRMS.api("products.php", { method: "POST", form: form });
+    if (res.ok) {
+      WRMS.toast("Product added, retailers can see it now ✅", "success", 2500);
+      this.reset();
+      document.getElementById("pImagePreviewBox").style.display = "none";
+      loadCategories();
+      loadMyProducts();
+      WRMS.loadProducts();
+    } else {
+      WRMS.toast(res.message, "error", 3000);
+    }
+  });
+
+  if (user) {
+    document.getElementById("welcomeMsg").textContent = `Welcome back, ${user.name}!`;
+    WRMS.ready.then(() => {
+      renderOrders();
+      loadCategories();
+      loadMyProducts();
+      loadUsers();
+    });
+  }
+</script>
+
+</body>
+</html>

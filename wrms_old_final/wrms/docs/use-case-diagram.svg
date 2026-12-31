@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1130" width="1600" height="1130" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+<defs>
+ <marker id="open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+   <path d="M1 1 L9 5 L1 9" fill="none" stroke="#475569" stroke-width="1.5"/></marker>
+</defs>
+<rect width="1600" height="1130" fill="#ffffff"/>
+<text x="40" y="40" font-size="26" font-weight="700" fill="#0b1f4b">Use Case Diagram</text>
+<text x="40" y="66" font-size="17" fill="#475569">Wholesale &amp; Retailer Management System (WRMS)</text>
+<rect x="240" y="135" width="1120" height="895" rx="14" fill="#f8fafc" stroke="#0b1f4b" stroke-width="2"/>
+<text x="256" y="161" font-size="15" font-weight="700" fill="#0b1f4b">WRMS</text>
+<line x1="111" y1="582" x2="195" y2="582" stroke="#334155" stroke-width="1.6" fill="none"/>
+<line x1="195" y1="250" x2="195" y2="970" stroke="#334155" stroke-width="1.6" fill="none"/>
+<line x1="195" y1="250" x2="310" y2="250" stroke="#334155" stroke-width="1.6" fill="none"/>
+<line x1="195" y1="490" x2="310" y2="490" stroke="#334155" stroke-width="1.6" fill="none"/>
+<line x1="195" y1="570" x2="310" y2="570" stroke="#334155" stroke-width="1.6" fill="none"/>
+<line x1="195" y1="730" x2="310" y2="730" stroke="#334155" stroke-width="1.6" fill="none"/>
+<line x1="195" y1="810" x2="310" y2="810" stroke="#334155" stroke-width="1.6" fill="none"/>
+<line x1="195" y1="970" x2="310" y2="970" stroke="#334155" stroke-width="1.6" fill="none"/>
+<line x1="195" y1="410" x2="680" y2="410" stroke="#334155" stroke-width="1.6" fill="none"/>
+<line x1="195" y1="650" x2="680" y2="650" stroke="#334155" stroke-width="1.6" fill="none"/>
+<line x1="195" y1="890" x2="680" y2="890" stroke="#334155" stroke-width="1.6" fill="none"/>
+<line x1="1489" y1="582" x2="1405" y2="582" stroke="#334155" stroke-width="1.6" fill="none"/>
+<line x1="1405" y1="250" x2="1405" y2="970" stroke="#334155" stroke-width="1.6" fill="none"/>
+<line x1="1405" y1="250" x2="1290" y2="250" stroke="#334155" stroke-width="1.6" fill="none"/>
+<line x1="1405" y1="330" x2="1290" y2="330" stroke="#334155" stroke-width="1.6" fill="none"/>
+<line x1="1405" y1="490" x2="1290" y2="490" stroke="#334155" stroke-width="1.6" fill="none"/>
+<line x1="1405" y1="570" x2="1290" y2="570" stroke="#334155" stroke-width="1.6" fill="none"/>
+<line x1="1405" y1="730" x2="1290" y2="730" stroke="#334155" stroke-width="1.6" fill="none"/>
+<line x1="1405" y1="810" x2="1290" y2="810" stroke="#334155" stroke-width="1.6" fill="none"/>
+<line x1="1405" y1="970" x2="1290" y2="970" stroke="#334155" stroke-width="1.6" fill="none"/>
+<line x1="1405" y1="410" x2="920" y2="410" stroke="#334155" stroke-width="1.6" fill="none"/>
+<line x1="1405" y1="650" x2="920" y2="650" stroke="#334155" stroke-width="1.6" fill="none"/>
+<line x1="1405" y1="890" x2="920" y2="890" stroke="#334155" stroke-width="1.6" fill="none"/>
+<line x1="800" y1="80" x2="1088.5" y2="150.2" stroke="#334155" stroke-width="1.6" fill="none"/>
+<line x1="800" y1="80" x2="482.8" y2="225.8" stroke="#334155" stroke-width="1.6" fill="none"/>
+<line x1="800" y1="80" x2="800.0" y2="223.0" stroke="#334155" stroke-width="1.6" fill="none"/>
+<line x1="680.0" y1="250.0" x2="550.0" y2="250.0" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<text x="615.0" y="243.0" text-anchor="middle" font-size="12" font-style="italic" fill="#475569" paint-order="stroke" stroke="#f8fafc" stroke-width="4">«extend»</text>
+<line x1="430.0" y1="303.0" x2="430.0" y2="277.0" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<text x="438.0" y="294.0" font-size="12" font-style="italic" fill="#475569">«extend»</text>
+<line x1="550.0" y1="810.0" x2="680.0" y2="810.0" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<text x="615.0" y="803.0" text-anchor="middle" font-size="12" font-style="italic" fill="#475569" paint-order="stroke" stroke="#f8fafc" stroke-width="4">«include»</text>
+<line x1="1050.0" y1="330.0" x2="920.0" y2="330.0" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<text x="985.0" y="323.0" text-anchor="middle" font-size="12" font-style="italic" fill="#475569" paint-order="stroke" stroke="#f8fafc" stroke-width="4">«include»</text>
+<line x1="1050.0" y1="570.0" x2="920.0" y2="570.0" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<text x="985.0" y="563.0" text-anchor="middle" font-size="12" font-style="italic" fill="#475569" paint-order="stroke" stroke="#f8fafc" stroke-width="4">«include»</text>
+<line x1="1083.5" y1="551.3" x2="886.5" y2="508.7" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<text x="985.0" y="523.0" text-anchor="middle" font-size="12" font-style="italic" fill="#475569" paint-order="stroke" stroke="#f8fafc" stroke-width="4">«include»</text>
+<line x1="920.0" y1="730.0" x2="1050.0" y2="730.0" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<text x="985.0" y="723.0" text-anchor="middle" font-size="12" font-style="italic" fill="#475569" paint-order="stroke" stroke="#f8fafc" stroke-width="4">«extend»</text>
+<ellipse cx="1170" cy="170" rx="120" ry="27" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+<text x="1170" y="175.0" text-anchor="middle" font-size="14.5" font-weight="600" fill="#0f1b3d">Register Account</text>
+<ellipse cx="430" cy="250" rx="120" ry="27" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+<text x="430" y="255.0" text-anchor="middle" font-size="14.5" font-weight="600" fill="#0f1b3d">Browse Products</text>
+<ellipse cx="430" cy="330" rx="120" ry="27" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+<text x="430" y="327.0" text-anchor="middle" font-size="14.5" font-weight="600" fill="#0f1b3d">View Product</text>
+<text x="430" y="343.0" text-anchor="middle" font-size="14.5" font-weight="600" fill="#0f1b3d">Details</text>
+<ellipse cx="430" cy="490" rx="120" ry="27" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+<text x="430" y="495.0" text-anchor="middle" font-size="14.5" font-weight="600" fill="#0f1b3d">Manage Wishlist</text>
+<ellipse cx="430" cy="570" rx="120" ry="27" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+<text x="430" y="567.0" text-anchor="middle" font-size="14.5" font-weight="600" fill="#0f1b3d">View Recently</text>
+<text x="430" y="583.0" text-anchor="middle" font-size="14.5" font-weight="600" fill="#0f1b3d">Viewed Products</text>
+<ellipse cx="430" cy="730" rx="120" ry="27" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+<text x="430" y="735.0" text-anchor="middle" font-size="14.5" font-weight="600" fill="#0f1b3d">Manage Cart</text>
+<ellipse cx="430" cy="810" rx="120" ry="27" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+<text x="430" y="807.0" text-anchor="middle" font-size="14.5" font-weight="600" fill="#0f1b3d">Place Order</text>
+<text x="430" y="823.0" text-anchor="middle" font-size="14.5" font-weight="600" fill="#0f1b3d">(Checkout)</text>
+<ellipse cx="430" cy="970" rx="120" ry="27" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+<text x="430" y="975.0" text-anchor="middle" font-size="14.5" font-weight="600" fill="#0f1b3d">Track Order Status</text>
+<ellipse cx="1170" cy="250" rx="120" ry="27" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="1170" y="247.0" text-anchor="middle" font-size="14.5" font-weight="600" fill="#0f1b3d">Add Product</text>
+<text x="1170" y="263.0" text-anchor="middle" font-size="14.5" font-weight="600" fill="#0f1b3d">(with image)</text>
+<ellipse cx="1170" cy="330" rx="120" ry="27" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="1170" y="335.0" text-anchor="middle" font-size="14.5" font-weight="600" fill="#0f1b3d">Delete Product</text>
+<ellipse cx="1170" cy="490" rx="120" ry="27" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="1170" y="487.0" text-anchor="middle" font-size="14.5" font-weight="600" fill="#0f1b3d">View Incoming</text>
+<text x="1170" y="503.0" text-anchor="middle" font-size="14.5" font-weight="600" fill="#0f1b3d">Orders</text>
+<ellipse cx="1170" cy="570" rx="120" ry="27" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="1170" y="575.0" text-anchor="middle" font-size="14.5" font-weight="600" fill="#0f1b3d">Approve Order</text>
+<ellipse cx="1170" cy="730" rx="120" ry="27" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="1170" y="735.0" text-anchor="middle" font-size="14.5" font-weight="600" fill="#0f1b3d">Reject Order</text>
+<ellipse cx="1170" cy="810" rx="120" ry="27" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="1170" y="807.0" text-anchor="middle" font-size="14.5" font-weight="600" fill="#0f1b3d">View Dashboard</text>
+<text x="1170" y="823.0" text-anchor="middle" font-size="14.5" font-weight="600" fill="#0f1b3d">Statistics</text>
+<ellipse cx="1170" cy="970" rx="120" ry="27" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="1170" y="967.0" text-anchor="middle" font-size="14.5" font-weight="600" fill="#0f1b3d">Approve / Reject</text>
+<text x="1170" y="983.0" text-anchor="middle" font-size="14.5" font-weight="600" fill="#0f1b3d">Accounts</text>
+<ellipse cx="800" cy="250" rx="120" ry="27" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+<text x="800" y="247.0" text-anchor="middle" font-size="14.5" font-weight="600" fill="#0f1b3d">Search / Filter /</text>
+<text x="800" y="263.0" text-anchor="middle" font-size="14.5" font-weight="600" fill="#0f1b3d">Sort Products</text>
+<ellipse cx="800" cy="330" rx="120" ry="27" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+<text x="800" y="327.0" text-anchor="middle" font-size="14.5" font-weight="600" fill="#0f1b3d">Check Pending</text>
+<text x="800" y="343.0" text-anchor="middle" font-size="14.5" font-weight="600" fill="#0f1b3d">Orders</text>
+<ellipse cx="800" cy="410" rx="120" ry="27" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="800" y="415.0" text-anchor="middle" font-size="14.5" font-weight="600" fill="#0f1b3d">Login</text>
+<ellipse cx="800" cy="490" rx="120" ry="27" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+<text x="800" y="495.0" text-anchor="middle" font-size="14.5" font-weight="600" fill="#0f1b3d">Generate Invoice</text>
+<ellipse cx="800" cy="570" rx="120" ry="27" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+<text x="800" y="575.0" text-anchor="middle" font-size="14.5" font-weight="600" fill="#0f1b3d">Update Inventory</text>
+<ellipse cx="800" cy="650" rx="120" ry="27" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="800" y="655.0" text-anchor="middle" font-size="14.5" font-weight="600" fill="#0f1b3d">Logout</text>
+<ellipse cx="800" cy="730" rx="120" ry="27" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+<text x="800" y="735.0" text-anchor="middle" font-size="14.5" font-weight="600" fill="#0f1b3d">Restore Stock</text>
+<ellipse cx="800" cy="810" rx="120" ry="27" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+<text x="800" y="815.0" text-anchor="middle" font-size="14.5" font-weight="600" fill="#0f1b3d">Validate Stock</text>
+<ellipse cx="800" cy="890" rx="120" ry="27" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="800" y="887.0" text-anchor="middle" font-size="14.5" font-weight="600" fill="#0f1b3d">View / Print</text>
+<text x="800" y="903.0" text-anchor="middle" font-size="14.5" font-weight="600" fill="#0f1b3d">Invoice</text>
+<g stroke="#475569" stroke-width="2.4" fill="none" stroke-linecap="round"><circle cx="800" cy="26" r="13" fill="#fff"/><line x1="800" y1="39" x2="800" y2="74"/><line x1="776" y1="52" x2="824" y2="52"/><line x1="800" y1="74" x2="780" y2="104"/><line x1="800" y1="74" x2="820" y2="104"/></g>
+<text x="800" y="126" text-anchor="middle" font-size="16" font-weight="700" fill="#0f1b3d">Visitor</text>
+<g stroke="#16a34a" stroke-width="2.4" fill="none" stroke-linecap="round"><circle cx="85" cy="556" r="13" fill="#fff"/><line x1="85" y1="569" x2="85" y2="604"/><line x1="61" y1="582" x2="109" y2="582"/><line x1="85" y1="604" x2="65" y2="634"/><line x1="85" y1="604" x2="105" y2="634"/></g>
+<text x="85" y="656" text-anchor="middle" font-size="16" font-weight="700" fill="#0f1b3d">Retailer</text>
+<g stroke="#2563eb" stroke-width="2.4" fill="none" stroke-linecap="round"><circle cx="1515" cy="556" r="13" fill="#fff"/><line x1="1515" y1="569" x2="1515" y2="604"/><line x1="1491" y1="582" x2="1539" y2="582"/><line x1="1515" y1="604" x2="1495" y2="634"/><line x1="1515" y1="604" x2="1535" y2="634"/></g>
+<text x="1515" y="656" text-anchor="middle" font-size="16" font-weight="700" fill="#0f1b3d">Wholesaler</text>
+<ellipse cx="256" cy="1068" rx="16" ry="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
+<text x="280" y="1073" font-size="13" fill="#0f1b3d">Public</text>
+<ellipse cx="366.4" cy="1068" rx="16" ry="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+<text x="390.4" y="1073" font-size="13" fill="#0f1b3d">Retailer</text>
+<ellipse cx="491.59999999999997" cy="1068" rx="16" ry="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<text x="515.5999999999999" y="1073" font-size="13" fill="#0f1b3d">Wholesaler</text>
+<ellipse cx="631.5999999999999" cy="1068" rx="16" ry="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="655.5999999999999" y="1073" font-size="13" fill="#0f1b3d">Retailer + Wholesaler</text>
+<ellipse cx="852.9999999999999" cy="1068" rx="16" ry="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+<text x="876.9999999999999" y="1073" font-size="13" fill="#0f1b3d">System step (included / extending)</text>
+<line x1="1154.6" y1="1068" x2="1198.6" y2="1068" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<text x="1208.6" y="1073" font-size="13" fill="#0f1b3d">«include» / «extend»</text>
+<text x="800.0" y="1102" text-anchor="middle" font-size="12.5" fill="#64748b">Retailer and Wholesaler functions require a successful Login. Approving a wholesaler/retailer account is done by a logged-in wholesaler.</text>
+</svg>

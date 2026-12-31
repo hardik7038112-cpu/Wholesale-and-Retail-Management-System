@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WRMS | Wholesale &amp; Retailer Management System</title>
+<link rel="stylesheet" type="text/css" href="index.css">
+<link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <div class="icon">🛒</div>
+    <div class="brand-text">
+      <h1>WRMS</h1>
+      <span>Wholesale &amp; Retailer<br>Management System</span>
+    </div>
+  </div>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#how-it-works">How It Works</a></li>
+      <li><a href="Products/products.html">Products</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="nav-actions">
+    <div data-session-slot></div>
+    <button class="btn btn-outline-white" data-goto="login">Login</button>
+    <button class="btn btn-green" data-goto="register">Register</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="eyebrow">Welcome to</div>
+    <h2>Wholesale &amp; Retailer <span>Management System</span></h2>
+    <p>A smart solution to manage your wholesale and retail business efficiently. Manage products, inventory, orders and invoices seamlessly in one centralized platform.</p>
+  </div>
+  <div class="hero-image">
+    <img src="https://images.unsplash.com/photo-1580674285054-bed31e145f59?w=900&q=80" alt="Warehouse with truck and shopping cart of boxes">
+  </div>
+</section>
+
+<!-- FEATURE CARDS -->
+<section class="cards-section" id="about">
+  <div class="card about" id="features">
+    <div class="card-header">
+      <div class="card-icon">🖥️</div>
+      <h3>About the System</h3>
+    </div>
+    <p>The Wholesale &amp; Retailer Management System is a web-based platform that connects wholesalers and retailers. It helps manage products, inventory, process orders, generate invoices and maintain business records accurately.</p>
+    <button class="learn-more" onclick="document.getElementById('how-it-works').scrollIntoView({behavior:'smooth'})">Learn More</button>
+  </div>
+
+  <div class="card wholesaler">
+    <div class="card-header">
+      <div class="card-icon">🏪</div>
+      <h3>For Wholesalers</h3>
+    </div>
+    <ul>
+      <li>Product Management</li>
+      <li>Inventory Management</li>
+      <li>Order Management</li>
+      <li>Invoice Generation</li>
+      <li>Sales Reports</li>
+      <li>Retailer Management</li>
+    </ul>
+    <div class="card-graphic">🛠️</div>
+  </div>
+
+  <div class="card retailer">
+    <div class="card-header">
+      <div class="card-icon">🛒</div>
+      <h3>For Retailers</h3>
+    </div>
+    <ul>
+      <li>Browse Products</li>
+      <li>Search Products</li>
+      <li>Place Orders</li>
+      <li>Track Orders</li>
+      <li>Purchase History</li>
+      <li>Download Invoice</li>
+    </ul>
+    <div class="card-graphic">👜</div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-it-works" id="how-it-works">
+  <h2>How the System Works</h2>
+  <div class="steps">
+    <div class="step step1">
+      <div class="step-circle">📦</div>
+      <h4>Step 1</h4>
+      <p>Wholesaler adds products to the system.</p>
+    </div>
+    <div class="arrow">→</div>
+    <div class="step step2">
+      <div class="step-circle">🔍</div>
+      <h4>Step 2</h4>
+      <p>Retailer browses available products.</p>
+    </div>
+    <div class="arrow">→</div>
+    <div class="step step3">
+      <div class="step-circle">🛒</div>
+      <h4>Step 3</h4>
+      <p>Retailer places an order.</p>
+    </div>
+    <div class="arrow">→</div>
+    <div class="step step4">
+      <div class="step-circle">✅</div>
+      <h4>Step 4</h4>
+      <p>Wholesaler reviews and approves the order.</p>
+    </div>
+    <div class="arrow">→</div>
+    <div class="step step5">
+      <div class="step-circle">📄</div>
+      <h4>Step 5</h4>
+      <p>Inventory updates automatically and an invoice is generated.</p>
+    </div>
+    <div class="arrow">→</div>
+    <div class="step step6">
+      <div class="step-circle">✔️</div>
+      <h4>Step 6</h4>
+      <p>Retailer views order status and downloads invoice.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="stat s1">
+    <div class="stat-icon">👥</div>
+    <div>
+      <h3>1</h3>
+      <p>Trusted Wholesaler</p>
+    </div>
+  </div>
+  <div class="stat s2">
+    <div class="stat-icon">👥</div>
+    <div>
+      <h3>480+</h3>
+      <p>Registered Retailers</p>
+    </div>
+  </div>
+  <div class="stat s3">
+    <div class="stat-icon">📦</div>
+    <div>
+      <h3>2,500+</h3>
+      <p>Available Products</p>
+    </div>
+  </div>
+  <div class="stat s4">
+    <div class="stat-icon">📋</div>
+    <div>
+      <h3>15,000+</h3>
+      <p>Orders Processed</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-grid">
+    <div>
+      <h4>Wholesale &amp; Retailer Management System</h4>
+      <p>Connecting wholesalers and retailers through technology.</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="login.html">Login</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact Us</h4>
+      <div class="contact-item">📍 <span>Kathmandu, Nepal</span></div>
+      <div class="contact-item">📞 <span>+977-98XXXXXXXX</span></div>
+      <div class="contact-item">✉️ <span>info@wrms.com</span></div>
+    </div>
+    <div>
+      <h4>Follow Us</h4>
+      <div class="socials">
+        <a href="#">f</a>
+        <a href="#">t</a>
+        <a href="#">in</a>
+        <a href="#">ig</a>
+      </div> 
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 Wholesale &amp; Retailer Management System. All Rights Reserved.
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

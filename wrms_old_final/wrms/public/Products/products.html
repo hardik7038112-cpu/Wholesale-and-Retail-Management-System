@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Products | WRMS</title>
+<link rel="stylesheet" type="text/css" href="design.css">
+<link rel="stylesheet" href="../mobile.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <div class="icon">🛒</div>
+    <div class="brand-text">
+      <h1>WRMS</h1>
+      <span>Wholesale &amp; Retailer<br>Management System</span>
+    </div>
+  </div>
+  <nav>
+    <ul>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="../retailer/dashboard.html#orders" id="myOrdersLink">Orders</a></li>
+            <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="nav-actions">
+    <div data-session-slot></div>
+    <button class="btn btn-outline-white" id="wishlistNavBtn">♥ Wishlist (<span class="wrms-wishlist-badge">0</span>)</button>
+    <button class="btn btn-outline-white" onclick="window.location.href='../login.html'" id="navLoginBtn">Login</button>
+<button class="btn btn-green" onclick="window.location.href='../register.html'" id="navRegisterBtn">Register</button>
+  </div>
+</header>
+
+<!-- PAGE HERO -->
+<section class="products-hero">
+  <h2>Browse Products</h2>
+  <p>Search, filter and order from products listed by wholesalers on the platform.</p>
+</section>
+
+<!-- TOOLBAR -->
+<div class="products-toolbar">
+  <div class="search-box">
+    <span>🔍</span>
+    <input type="text" id="searchInput" placeholder="Search products by name...">
+  </div>
+  <select class="sort-select" id="sortSelect">
+    <option value="default">Sort: Featured</option>
+    <option value="price-low">Price: Low to High</option>
+    <option value="price-high">Price: High to Low</option>
+    <option value="name">Name: A-Z</option>
+  </select>
+  <button class="cart-toggle" id="cartToggle">
+    🛒 Cart <span class="cart-count" id="cartCount">0</span>
+  </button>
+</div>
+
+<!-- CATEGORY CHIPS -->
+<div class="category-chips" id="categoryChips">
+  <div class="chip active" data-cat="all">All</div>
+</div>
+
+<!-- PRODUCT GRID -->
+<div class="product-grid" id="productGrid"><div class="no-results">Loading products...</div></div>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h3>Your Cart</h3>
+    <button class="cart-close" id="cartClose">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer">
+    <div class="cart-summary" id="cartSummary"></div>
+    <div class="cart-total-row">
+      <span>Total</span>
+      <span id="cartTotal">Rs. 0</span>
+    </div>
+    <button class="checkout-btn" id="checkoutBtn">Proceed to Checkout</button>
+  </div>
+</aside>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4>Wholesale &amp; Retailer Management System</h4>
+      <p>Connecting wholesalers and retailers through technology.</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="../login.html">Login</a></li>
+        <li><a href="../register.html">Register</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact Us</h4>
+      <div class="contact-item">📍 <span>Kathmandu, Nepal</span></div>
+      <div class="contact-item">📞 <span>+977-98XXXXXXXX</span></div>
+      <div class="contact-item">✉️ <span>info@wrms.com</span></div>
+    </div>
+    <div>
+      <h4>Follow Us</h4>
+      <div class="socials">
+        <a href="#">f</a>
+        <a href="#">t</a>
+        <a href="#">in</a>
+        <a href="#">ig</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 Wholesale &amp; Retailer Management System. All Rights Reserved.
+  </div>
+</footer>
+
+<script src="../script.js"></script>
+<script>
+  // ---------- Product data ----------
+  // filled from the database once WRMS.ready is done (see bottom of this script)
+  const products = [];
+
+  let activeCategory = "all";
+  let searchTerm = "";
+  let sortMode = "default";
+  let showingWishlistOnly = false;
+  let cart = JSON.parse(localStorage.getItem("wrms_cart") || "{}");
+
+  const grid = document.getElementById("productGrid");
+
+  // names come from the server with & and ' escaped, turn them back for searching
+  function plain(text) {
+    const t = document.createElement("textarea");
+    t.innerHTML = text;
+    return t.value.toLowerCase();
+  }
+
+  function getFilteredProducts() {
+    let list = products.filter(p => {
+      const matchesCat = activeCategory === "all" || p.cat === activeCategory;
+      const matchesSearch = plain(p.name).includes(searchTerm.trim().toLowerCase());
+      const matchesWish = !showingWishlistOnly || WRMS.isWished(p.id);
+      return matchesCat && matchesSearch && matchesWish;
+    });
+
+    if (sortMode === "price-low") list.sort((a, b) => WRMS.unitPrice(a) - WRMS.unitPrice(b));
+    else if (sortMode === "price-high") list.sort((a, b) => WRMS.unitPrice(b) - WRMS.unitPrice(a));
+    else if (sortMode === "name") list.sort((a, b) => plain(a.name).localeCompare(plain(b.name)));
+
+    return list;
+  }
+
+  function renderProducts() {
+    const list = getFilteredProducts();
+    grid.innerHTML = "";
+
+    if (list.length === 0) {
+      grid.innerHTML = showingWishlistOnly
+        ? `<div class="no-results">Nothing in your wishlist here yet. Tap the ♡ on any product to save it.</div>`
+        : `<div class="no-results">No products match your search. Try a different keyword or category.</div>`;
+      return;
+    }
+
+    list.forEach(p => {
+      const outOfStock = p.stock === 0;
+      const wished = window.WRMS ? WRMS.isWished(p.id) : false;
+      const stars = window.WRMS ? WRMS.renderStars(p.id) : "";
+      const card = document.createElement("div");
+      card.className = "product-card";
+      card.style.position = "relative";
+      card.innerHTML = `
+        ${WRMS.hasDiscount(p) ? `<div class="discount-ribbon">${Number(p.discount)}% OFF</div>` : ""}
+        <button class="wrms-wishlist-heart ${wished ? "active" : ""}" data-id="${p.id}" title="Add to wishlist" aria-label="Add to wishlist">${WRMS.heartIcon(wished)}</button>
+        <div class="product-thumb" data-id="${p.id}" style="cursor:pointer;overflow:hidden;">${WRMS.thumb(p)}</div>
+        <div class="product-body">
+          <div class="product-category">${p.catName}</div>
+          <div class="product-name" data-id="${p.id}" style="cursor:pointer">${p.name}</div>
+          <div class="wrms-rating-row">${stars}</div>
+          <div class="product-stock ${p.stock > 0 && p.stock <= 10 ? "low" : ""}">
+            ${outOfStock ? "Out of stock" : p.stock <= 10 ? `Only ${p.stock} left` : `${p.stock} in stock`}
+          </div>
+          <div class="product-footer">
+            <div class="product-price">${WRMS.priceHtml(p)}</div>
+            <button class="add-to-cart" data-id="${p.id}" ${outOfStock ? "disabled" : ""}>
+              ${outOfStock ? "Unavailable" : "Add to Cart"}
+            </button>
+          </div>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+
+    document.querySelectorAll(".add-to-cart").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = Number(btn.dataset.id);
+        if (!WRMS.addToCart(id, 1)) return;
+        btn.textContent = "Added ✓";
+        WRMS.toast("Added to your cart 🛒", "cart", 1800);
+        setTimeout(() => { if (!btn.disabled) btn.textContent = "Add to Cart"; }, 900);
+      });
+    });
+
+    // Wishlist hearts
+    document.querySelectorAll(".wrms-wishlist-heart").forEach(btn => {
+      btn.addEventListener("click", async (e) => {
+        e.stopPropagation();
+        if (!window.WRMS) return;
+        const id = Number(btn.dataset.id);
+        if (WRMS.currentUser() && WRMS.currentUser().role === "retailer" && !showingWishlistOnly) {
+          btn.innerHTML = WRMS.heartIcon(!WRMS.isWished(id));   // show the new heart straight away
+        }
+        const result = await WRMS.toggleWishlist(id);        // success: the "wrms:wishlist" event below redraws the hearts
+        if (result === null) btn.innerHTML = WRMS.heartIcon(WRMS.isWished(id));   // failed: put the old heart back
+      });
+    });
+
+    // Quick view on thumb / name click
+    document.querySelectorAll(".product-thumb[data-id], .product-name[data-id]").forEach(el => {
+      el.addEventListener("click", () => {
+        if (!window.WRMS) return;
+        const p = products.find(prod => prod.id === Number(el.dataset.id));
+        if (p) WRMS.showQuickView(p);
+      });
+    });
+  }
+
+  // ---------- Category chips ----------
+  async function loadCategoryChips() {
+    const res = await WRMS.api("categories.php");
+    if (!res.ok) return;
+    const all = [{ slug: "all", label: "All" }, ...res.categories];
+    document.getElementById("categoryChips").innerHTML = all.map(c =>
+      `<div class="chip ${c.slug === activeCategory ? "active" : ""}" data-cat="${c.slug}">${c.label}</div>`).join("");
+  }
+  loadCategoryChips();
+
+  document.getElementById("categoryChips").addEventListener("click", (e) => {
+    const chip = e.target.closest(".chip");
+    if (!chip) return;
+    document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+    chip.classList.add("active");
+    activeCategory = chip.dataset.cat;
+    renderProducts();
+  });
+
+  // ---------- Search ----------
+  document.getElementById("searchInput").addEventListener("input", (e) => {
+    searchTerm = e.target.value;
+    renderProducts();
+  });
+
+  // ---------- Sort ----------
+  document.getElementById("sortSelect").addEventListener("change", (e) => {
+    sortMode = e.target.value;
+    renderProducts();
+  });
+
+  // ---------- Cart logic ----------
+  function saveCart() {
+    localStorage.setItem("wrms_cart", JSON.stringify(cart));
+  }
+
+  // cards, the quick view popup and other tabs all change the saved cart, so read it again
+  function reloadCart() {
+    cart = WRMS.getCart();
+    renderCart();
+  }
+  window.addEventListener("wrms:cart", reloadCart);
+  window.addEventListener("storage", e => { if (e.key === "wrms_cart") reloadCart(); });
+
+  function changeQty(id, delta) {
+    if (!cart[id]) return;
+    if (delta > 0) { WRMS.addToCart(id, delta); return; }
+    cart[id] += delta;
+    if (cart[id] <= 0) delete cart[id];
+    saveCart();
+    renderCart();
+  }
+
+  function renderCart() {
+    const cartItemsEl = document.getElementById("cartItems");
+
+    // never keep more in the cart than is in stock (or products that were deleted)
+    if (products.length) {
+      Object.keys(cart).forEach(id => {
+        const p = products.find(prod => prod.id === Number(id));
+        if (!p || p.stock === 0) delete cart[id];
+        else if (cart[id] > p.stock) cart[id] = p.stock;
+      });
+      saveCart();
+    }
+
+    const ids = Object.keys(cart);
+    let total = 0;      // what the retailer pays (after discounts)
+    let subtotal = 0;   // at the original prices
+    let count = 0;
+
+    if (ids.length === 0) {
+      cartItemsEl.innerHTML = `<div class="cart-empty">Your cart is empty.<br>Add products to get started.</div>`;
+    } else {
+      cartItemsEl.innerHTML = "";
+      ids.forEach(id => {
+        const p = products.find(prod => prod.id === Number(id));
+        if (!p) return;
+        const qty = cart[id];
+        total += WRMS.unitPrice(p) * qty;
+        subtotal += Number(p.price) * qty;
+        count += qty;
+        const row = document.createElement("div");
+        row.className = "cart-item";
+        row.innerHTML = `
+          <div class="cart-item-thumb" style="overflow:hidden;">${WRMS.thumb(p)}</div>
+          <div class="cart-item-info">
+            <div class="cart-item-name">${p.name}</div>
+            <div class="cart-item-price">${WRMS.hasDiscount(p) ? `${WRMS.money(WRMS.unitPrice(p))} each <span class="wrms-price-old">${WRMS.money(p.price)}</span> <span class="wrms-discount-badge">${Number(p.discount)}% OFF</span>` : `${WRMS.money(p.price)} each`}</div>
+          </div>
+          <div class="qty-controls">
+            <button class="qty-btn" data-id="${id}" data-delta="-1">−</button>
+            <span>${qty}</span>
+            <button class="qty-btn" data-id="${id}" data-delta="1">+</button>
+          </div>
+        `;
+        cartItemsEl.appendChild(row);
+      });
+
+      cartItemsEl.querySelectorAll(".qty-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          changeQty(Number(btn.dataset.id), Number(btn.dataset.delta));
+        });
+      });
+    }
+
+    const saved = subtotal - total;
+    document.getElementById("cartSummary").innerHTML = saved > 0.004
+      ? `<div><span>Subtotal</span><span>${WRMS.money(subtotal)}</span></div>
+         <div class="save"><span>Discount deducted</span><span>- ${WRMS.money(saved)}</span></div>`
+      : "";
+    document.getElementById("cartTotal").textContent = WRMS.money(total);
+    WRMS.updateCartBadges();
+  }
+
+  // ---------- Cart drawer toggle ----------
+  const cartDrawer = document.getElementById("cartDrawer");
+  const cartOverlay = document.getElementById("cartOverlay");
+
+  function openCart() {
+    cartDrawer.classList.add("open");
+    cartOverlay.classList.add("open");
+  }
+  function closeCart() {
+    cartDrawer.classList.remove("open");
+    cartOverlay.classList.remove("open");
+  }
+
+  document.getElementById("cartToggle").addEventListener("click", openCart);
+  document.getElementById("cartClose").addEventListener("click", closeCart);
+  cartOverlay.addEventListener("click", closeCart);
+
+  let checkingOut = false;
+  document.getElementById("checkoutBtn").addEventListener("click", async () => {
+    if (checkingOut) return;                       // ignore double clicks while the order is being sent
+    try { await WRMS.ready; } catch (err) {}
+
+    // drop anything in the cart whose product no longer exists
+    Object.keys(cart).forEach(id => { if (!products.find(p => p.id === Number(id))) delete cart[id]; });
+    saveCart();
+    renderCart();
+
+    if (Object.keys(cart).length === 0) {
+      WRMS.toast("Your cart is empty. Add a few products first.", "error");
+      return;
+    }
+
+    const user = WRMS.currentUser();
+    if (!user || user.role !== "retailer") {
+      WRMS.toast("Please login as a retailer to place an order.", "error", 3500);
+      setTimeout(() => (window.location.href = "../login.html?role=retailer"), 1200);
+      return;
+    }
+
+    const items = Object.keys(cart).map(id => ({ id: Number(id), qty: cart[id] }));
+    const btn = document.getElementById("checkoutBtn");
+    const label = btn.textContent;
+    checkingOut = true;
+    btn.disabled = true;
+    btn.textContent = "Placing order...";
+    try {
+      const result = await WRMS.placeOrder(items);
+      if (!result.ok) {
+        // not logged in / not approved, out of stock, etc. keep the cart as it is
+        WRMS.toast(result.message || "Could not place the order.", "error", 4000);
+        if (/login/i.test(result.message || "")) {
+          ["wrms_currentUser", "wrms_wishlist", "wrms_recently_viewed", "wrms_orders"].forEach(k => localStorage.removeItem(k));
+          setTimeout(() => (window.location.href = "../login.html?role=retailer"), 2000);
+        }
+        return;
+      }
+      WRMS.toast("Order placed! The wholesaler will review and approve it shortly.", "success", 3800);
+      cart = {};
+      saveCart();
+      renderCart();
+      closeCart();
+      const latest = await WRMS.loadProducts();
+      products.splice(0, products.length, ...latest);
+      renderProducts();
+    } finally {
+      checkingOut = false;
+      btn.disabled = false;
+      btn.textContent = label;
+    }
+  });
+
+  // ---------- keep every heart in step with the server's wishlist ----------
+  // (fires after a heart on a card, or the button inside the quick-view popup, was used)
+  window.addEventListener("wrms:wishlist", () => {
+    if (showingWishlistOnly) { renderProducts(); return; }   // the card leaves the wishlist view
+    document.querySelectorAll(".wrms-wishlist-heart").forEach(h => {
+      const on = WRMS.isWished(Number(h.dataset.id));
+      h.innerHTML = WRMS.heartIcon(on);
+      h.classList.toggle("active", on);
+    });
+  });
+
+  // ---------- Header buttons: wishlist filter + orders link ----------
+  document.getElementById("wishlistNavBtn").addEventListener("click", async function () {
+    if (!window.WRMS) return;
+    try { await WRMS.ready; } catch (err) {}
+    const user = WRMS.currentUser();
+    if (!user || user.role !== "retailer") {
+      WRMS.toast("Please login as a retailer to use the wishlist.", "error");
+      setTimeout(() => (window.location.href = "../login.html?role=retailer"), 900);
+      return;
+    }
+    showingWishlistOnly = !showingWishlistOnly;
+    this.classList.toggle("btn-outline-white", !showingWishlistOnly);
+    this.style.background = showingWishlistOnly ? "#e11d48" : "";
+    this.style.color = showingWishlistOnly ? "#fff" : "";
+    renderProducts();
+  });
+
+  document.getElementById("myOrdersLink").addEventListener("click", async (e) => {
+    e.preventDefault();
+    if (!window.WRMS) {
+      window.location.href = "../retailer/dashboard.html#orders";
+      return;
+    }
+
+    // Wait for the server session to be restored before checking the role.
+    try { await WRMS.ready; } catch (err) { console.error("WRMS session check failed:", err); }
+    const user = WRMS.currentUser();
+    if (user && user.role === "retailer") {
+      window.location.href = "../retailer/dashboard.html#orders";
+    } else {
+      WRMS.toast("Please login as a retailer to view your orders.", "error");
+      setTimeout(() => (window.location.href = "../login.html?role=retailer"), 700);
+    }
+  });
+
+  // ---------- Init ----------
+  WRMS.ready.then(() => {
+    products.splice(0, products.length, ...WRMS.PRODUCTS);
+    renderProducts();
+    renderCart();
+
+    // Refresh from MySQL so newly-added wholesaler products appear without
+    // requiring the retailer to sign out or clear browser storage.
+    setInterval(async () => {
+      if (document.hidden) return;
+      const latest = await WRMS.loadProducts();
+      await WRMS.refreshWishlist();   // also drops products that were deleted meanwhile
+      products.splice(0, products.length, ...latest);
+      renderProducts();
+      renderCart();
+    }, 10000);
+  }).catch((error) => {
+    console.error("WRMS catalogue initialization failed:", error);
+    grid.innerHTML = `<div class="no-results">Unable to load products. Please refresh the page. If the problem continues, check that the WRMS API and database are running.</div>`;
+  });
+</script>
+
+</body>
+</html>
